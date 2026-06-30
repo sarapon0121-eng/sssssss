@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>【注意】超危険なページ</title>
+    <style>
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            background-color: #111;
+            color: #fff;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            text-align: center;
+        }
+        .box {
+            padding: 30px;
+            border: 2px dashed #ff0055;
+            background: #222;
+            border-radius: 10px;
+            max-width: 90%;
+        }
+        button {
+            background: linear-gradient(45deg, #ff0055, #ff5500);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            box-shadow: 0 0 15px rgba(255, 0, 85, 0.5);
+            transition: transform 0.2s;
+        }
+        button:active {
+            transform: scale(0.95);
+        }
+        /* ジョーク画面（初期状態は非表示） */
+        #jokeScreen {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: #ff0055;
+            color: white;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        .joke-text {
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            animation: shake 0.5s infinite;
+        }
+        .sub-text {
+            font-size: 18px;
+            margin-bottom: 40px;
+        }
+        .close-btn {
+            background: white;
+            color: #ff0055;
+            box-shadow: 0 0 15px rgba(255,255,255,0.5);
+        }
+        /* テキストを少し揺らすアニメーション */
+        @keyframes shake {
+            0% { transform: translate(0, 0); }
+            20% { transform: translate(-3px, 2px); }
+            40% { transform: translate(3px, -1px); }
+            60% { transform: translate(-2px, -2px); }
+            80% { transform: translate(2px, 1px); }
+            100% { transform: translate(0, 0); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 最初の画面 -->
+    <div class="box">
+        <h2>⚠ 絶対に押してはいけないボタン</h2>
+        <p>※心臓の弱い方はブラウザの戻るボタンを押してください。</p>
+        <button onclick="revealJoke()">起動する</button>
+    </div>
+
+    <!-- ジョーク画面（最前面に表示される） -->
+    <div id="jokeScreen">
+        <div class="joke-text">🤪 引っかかったーーー！！！</div>
+        <div class="sub-text">
+            「超危険」とか書いてあるボタンを<br>
+            ホイホイ押しちゃうなんて、ウブですねぇ。
+        </div>
+        <p>（ただのHTMLページなのでご安心ください。パソコンは無事です。）</p>
+        <button class="close-btn" onclick="hideJoke()">現実に戻る</button>
+    </div>
+
+    <script>
+        // ピコーンという音を鳴らす関数（Web Audio API）
+        function playSound() {
+            const ctx = new (window.AudioContext || window.webkitAudioContext)();
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            
+            osc.type = 'sawtooth'; // ギザギザしたゲームっぽい音
+            osc.frequency.setValueAtTime(440, ctx.currentTime); // A4
+            osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.3); // 高音へスライド
+            
+            gain.gain.setValueAtTime(0.3, ctx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.4); // 徐々に小さく
+            
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            
+            osc.start();
+            osc.stop(ctx.currentTime + 0.4);
+        }
+
+        function revealJoke() {
+            // 音を鳴らす
+            try { playSound(); } catch(e) { console.log(e); }
+            // 画面を表示
+            document.getElementById('jokeScreen').style.display = 'flex';
+        }
+
+        function hideJoke() {
+            // 画面を隠す
+            document.getElementById('jokeScreen').style.display = 'none';
+        }
+    </script>
+
+</body>
+</html>
